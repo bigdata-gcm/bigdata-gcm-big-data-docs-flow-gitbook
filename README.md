@@ -1,29 +1,20 @@
----
-description: >-
-  En esta documentación verás el flujo utilizado por el departamento de Big
-  Data. Trataré de ser lo más claro, preciso y organizado posible para
-  explicártelo de la mejor manera.
----
+# 1. Generar una clave SSH
 
-# 1. Introducción
+Para acceder al servidor mediante SSH, cada usuario debe contar con su propio par de claves SSH.
 
-{% hint style="warning" %}
-Cabe recalcar que todas estas implementaciones están en el servidor RPATIC, no te preocupes, todo estará detallado paso a paso a medidad que avances.&#x20;
-{% endhint %}
+Desde el equipo local, ejecutar:
 
-El ecosistema de Big Data está compuesto por múltiples proyectos y servicios que se ejecutan y administran dentro del servidor de la organización.
+```
+ssh-keygen -t ed25519 -C "tu_correo@example.com"
+```
 
-Anteriormente, cada proyecto se desplegaba y administraba de manera independiente, manteniendo su propio entorno de ejecución, configuración, variables de entorno, procesos y, cuando era necesario, contenedores.
+Durante el proceso se solicitará la ubicación donde se almacenará la clave y, opcionalmente, una contraseña (passphrase) para protegerla.
 
-Como evolución de esta arquitectura surge **ATLAS**, nuestro proyecto monolito modular, cuyo objetivo es centralizar y organizar los nuevos desarrollos dentro de una única plataforma, reduciendo la fragmentación operativa y facilitando el mantenimiento a largo plazo.
+Por defecto, se generarán los siguientes archivos:
 
-Esta guía explica:
+```
+id_ed25519: clave privada.
+id_ed25519.pub: clave pública.
+```
 
-* Cómo está organizado actualmente el ecosistema.
-* Cómo se gestionan los proyectos existentes.
-* El papel de PM2.
-* El uso de pm2-view.
-* La gestión de contenedores mediante Podman.
-* El papel de containers-view.
-* Cómo debe documentarse cada proyecto.
-* Qué consideraciones deben tener los nuevos integrantes del equipo.
+Importante: la clave privada nunca debe compartirse. La clave que se debe colocar en el servidor es únicamente la clave pública (.pub).
